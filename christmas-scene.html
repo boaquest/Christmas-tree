@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>雪夜圣诞小屋 · 3D</title>
+<style>
+:root{color-scheme:dark;--ink:#eef6ff;--muted:#9eb4c9;--panel:rgba(10,19,31,.68);--line:rgba(196,224,255,.18);--accent:#ffd26d}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050b14;font-family:Inter,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;color:var(--ink)}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:26px;left:28px;width:min(400px,calc(100vw - 56px));pointer-events:auto}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);opacity:.92;margin-bottom:10px}
+h1{margin:0;font-size:clamp(26px,4vw,54px);line-height:.96;font-weight:680;letter-spacing:-.05em;text-shadow:0 3px 30px rgba(0,0,0,.4)}
+.subtitle{margin:14px 0 0;max-width:340px;color:#c3d6ea;font-size:13px;line-height:1.65}
+.panel{position:absolute;top:25px;right:24px;width:min(318px,calc(100vw - 48px));padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(18px);pointer-events:auto}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.panel-title{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.status{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#cde7ff}.status i{width:7px;height:7px;border-radius:50%;background:#74e5aa;box-shadow:0 0 12px #74e5aa}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{appearance:none;border:1px solid rgba(214,235,255,.17);border-radius:11px;padding:10px 11px;background:rgba(255,255,255,.045);color:#eaf6ff;text-align:left;font:inherit;font-size:12px;cursor:pointer;transition:.24s ease}button:hover{background:rgba(255,255,255,.11);border-color:rgba(255,210,109,.42);transform:translateY(-1px)}button[data-active=true]{background:rgba(255,210,109,.15);border-color:rgba(255,210,109,.65);color:#ffe5a0}.button-label{display:block;font-weight:600}.button-detail{display:block;margin-top:3px;color:#9cb4c9;font-size:10px}
+.range-wrap{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.09)}.range-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#c9d9e8;margin-bottom:8px}input[type=range]{width:100%;accent-color:var(--accent)}
+.hint{position:absolute;left:28px;bottom:24px;display:flex;align-items:center;gap:10px;color:rgba(223,237,250,.75);font-size:11px;letter-spacing:.02em}.hint kbd{border:1px solid rgba(207,229,250,.28);border-bottom-color:rgba(207,229,250,.12);border-radius:5px;padding:3px 6px;color:#e4f3ff;background:rgba(255,255,255,.05);font-family:inherit}.credit{position:absolute;right:24px;bottom:24px;color:rgba(206,224,243,.55);font-size:10px;letter-spacing:.06em}
+@media(max-width:760px){.panel{top:auto;right:14px;bottom:14px;left:14px;width:auto}.top{top:18px;left:18px}.subtitle{display:none}.hint,.credit{display:none}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="hud">
+  <div class="top"><div class="eyebrow">3D CHRISTMAS NIGHT · 2026</div><h1>雪夜圣诞小屋</h1><p class="subtitle">一棵会呼吸的圣诞树，把暖光、雪、壁炉与极光都收进了同一个冬夜。</p></div>
+  <div class="panel">
+    <div class="panel-head"><div class="panel-title">Scene controls</div><div class="status"><i></i><span id="statusText">live render</span></div></div>
+    <div class="controls">
+      <button data-action="lights" data-active="true"><span class="button-label">灯串</span><span class="button-detail">树上 48 盏暖光</span></button>
+      <button data-action="snow" data-active="true"><span class="button-label">降雪</span><span class="button-detail">动态粒子雪幕</span></button>
+      <button data-action="fire" data-active="true"><span class="button-label">壁炉</span><span class="button-detail">火焰与烟雾</span></button>
+      <button data-action="aurora" data-active="true"><span class="button-label">极光</span><span class="button-detail">北境天空层</span></button>
+      <button data-action="tree"><span class="button-label">树前镜头</span><span class="button-detail">聚焦圣诞树</span></button>
+      <button data-action="hearth"><span class="button-label">壁炉镜头</span><span class="button-detail">切到暖光角落</span></button>
+      <button data-action="wide"><span class="button-label">全景镜头</span><span class="button-detail">回到默认视角</span></button>
+      <button data-action="export"><span class="button-label">导出画面</span><span class="button-detail">保存高清 PNG</span></button>
+    </div>
+    <div class="range-wrap"><div class="range-row"><span>夜色强度</span><span id="nightValue">72%</span></div><input id="night" type="range" min="0" max="100" value="72" /></div>
+  </div>
+  <div class="hint"><kbd>拖拽</kbd>环绕视角 <kbd>滚轮</kbd>缩放</div><div class="credit">procedural scene · physically inspired lighting</div>
+</div>
+<script src="./three.min.js"></script>
+<script src="./christmas-scene.js"></script>
+</body>
+</html>

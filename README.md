@@ -1,2 +1,7 @@
-# Christmas-tree
-This is a software that can be used on both computers and mobile phones.It can identify geastures based on the computer camera and thus enlarge or reduce the Christmas tree.Meanwhile, makinng specific gestures can also turn it into a heart.
+# 雪光之间 2.1 · 星光圣诞树
+
+雪夜里的圣诞树由数千颗星星组成。张手展开星树，握拳收拢，伸出食指、中指和拇指时，星星会聚成一颗爱心。新版允许两指稍微分开或弯曲，也能跟随不同的手腕角度。
+
+- Windows 电脑解压网页包后双击 `start-christmas-tree.bat`。详细说明见《README-圣诞树.md》。
+- 安卓手机可以单独安装并转发 `Snowlight-Christmas-Tree.apk`。
+- 点击「预览爱心」随时体验变形，无需开启摄像头。
